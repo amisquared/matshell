@@ -1,0 +1,19 @@
+module m3e
+depends QtQuick
+depends QtQuick.Effects
+
+singleton M3ETheme M3ETheme.qml
+
+M3EColorScheme M3EColorScheme.qml
+M3ETypography M3ETypography.qml
+M3EMotion M3EMotion.qml
+M3EShapeTokens M3EShapeTokens.qml
+M3EElevationTokens M3EElevationTokens.qml
+M3EStateTokens M3EStateTokens.qml
+
+M3EText M3EText.qml
+M3EIcon M3EIcon.qml
+M3ESurface M3ESurface.qml
+M3EDivider M3EDivider.qml
+M3EStateLayer M3EStateLayer.qml
+M3ERipple M3ERipple.qml
