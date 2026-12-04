@@ -30,3 +30,11 @@ M3ECheckbox M3ECheckbox.qml
 M3ERadioButton M3ERadioButton.qml
 M3ESlider M3ESlider.qml
 M3ETextField M3ETextField.qml
+
+M3EBadge M3EBadge.qml
+M3EListItem M3EListItem.qml
+M3ENavigationBar M3ENavigationBar.qml
+M3ENavigationRail M3ENavigationRail.qml
+M3ETopAppBar M3ETopAppBar.qml
+M3ETabs M3ETabs.qml
+M3ESegmentedButton M3ESegmentedButton.qml
