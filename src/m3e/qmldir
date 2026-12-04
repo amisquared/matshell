@@ -29,3 +29,4 @@ M3ESwitch M3ESwitch.qml
 M3ECheckbox M3ECheckbox.qml
 M3ERadioButton M3ERadioButton.qml
 M3ESlider M3ESlider.qml
+M3ETextField M3ETextField.qml
