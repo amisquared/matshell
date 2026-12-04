@@ -47,3 +47,7 @@ M3ELoadingIndicator M3ELoadingIndicator.qml
 M3EDialog M3EDialog.qml
 M3ESnackbar M3ESnackbar.qml
 M3ETooltip M3ETooltip.qml
+
+M3ESearchBar M3ESearchBar.qml
+M3EFloatingToolbar M3EFloatingToolbar.qml
+M3ESplitButton M3ESplitButton.qml
