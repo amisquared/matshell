@@ -17,3 +17,10 @@ M3ESurface M3ESurface.qml
 M3EDivider M3EDivider.qml
 M3EStateLayer M3EStateLayer.qml
 M3ERipple M3ERipple.qml
+
+M3EButtonBase M3EButtonBase.qml
+M3EButton M3EButton.qml
+M3EIconButton M3EIconButton.qml
+M3EFab M3EFab.qml
+M3ECard M3ECard.qml
+M3EChip M3EChip.qml
