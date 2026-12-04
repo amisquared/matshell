@@ -51,3 +51,8 @@ M3ETooltip M3ETooltip.qml
 M3ESearchBar M3ESearchBar.qml
 M3EFloatingToolbar M3EFloatingToolbar.qml
 M3ESplitButton M3ESplitButton.qml
+
+M3EBottomAppBar M3EBottomAppBar.qml
+M3ENavigationDrawer M3ENavigationDrawer.qml
+M3EMenu M3EMenu.qml
+M3EBottomSheet M3EBottomSheet.qml
