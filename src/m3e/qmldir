@@ -24,3 +24,8 @@ M3EIconButton M3EIconButton.qml
 M3EFab M3EFab.qml
 M3ECard M3ECard.qml
 M3EChip M3EChip.qml
+
+M3ESwitch M3ESwitch.qml
+M3ECheckbox M3ECheckbox.qml
+M3ERadioButton M3ERadioButton.qml
+M3ESlider M3ESlider.qml
