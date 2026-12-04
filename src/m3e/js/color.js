@@ -14,6 +14,11 @@ function clamp(value, low, high) {
 }
 
 function parseHex(hex) {
+	if (hex && typeof hex === "object" &&
+			hex.r !== undefined && hex.g !== undefined &&
+			hex.b !== undefined) {
+		return { r: hex.r, g: hex.g, b: hex.b };
+	}
 	if (typeof hex !== "string")
 		return { r: 0.42, g: 0.31, b: 0.64 };
 	var text = hex.trim();

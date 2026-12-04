@@ -23,9 +23,26 @@ QtObject {
 	property real iconGrade: 0
 	property real iconOpticalSize: 24
 
-	readonly property var colors: root.customColors !== null ?
-		root.customColors : ColorMath.scheme(
-			root.seedColor, root.dark, root.contrastLevel)
+	property var colors: ColorMath.scheme(
+		root.seedColor, root.dark, root.contrastLevel)
+
+	function buildColors() {
+		return root.customColors !== null ?
+			root.customColors :
+			ColorMath.scheme(root.seedColor, root.dark,
+				root.contrastLevel);
+	}
+
+	onSeedColorChanged: root.rebuildColors()
+	onDarkChanged: root.rebuildColors()
+	onContrastLevelChanged: root.rebuildColors()
+	onCustomColorsChanged: root.rebuildColors()
+
+	function rebuildColors() {
+		root.colors = root.buildColors();
+	}
+
+	Component.onCompleted: root.rebuildColors()
 
 	readonly property M3ETypography typography: M3ETypography {
 		family: root.fontFamily
@@ -54,6 +71,26 @@ QtObject {
 		root.iconFontFilled.name : "Material Symbols Filled"
 
 	function withOpacity(color, opacity) {
+		if (typeof color === "string") {
+			var text = color.trim();
+			if (text.charAt(0) === "#") {
+				text = text.substring(1);
+				if (text.length === 3)
+					text = text.charAt(0) + text.charAt(0) +
+						text.charAt(1) + text.charAt(1) +
+						text.charAt(2) + text.charAt(2);
+				if (text.length === 6 || text.length === 8) {
+					var value = parseInt(
+						text.substring(0, 6), 16);
+					if (!isNaN(value))
+						return Qt.rgba(
+							((value >> 16) & 255) / 255,
+							((value >> 8) & 255) / 255,
+							(value & 255) / 255,
+							opacity);
+				}
+			}
+		}
 		return Qt.rgba(color.r, color.g, color.b, opacity);
 	}
 

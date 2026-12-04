@@ -15,6 +15,7 @@ Item {
 	property color actionColor: M3ETheme.colors.inversePrimary
 
 	signal actionClicked()
+	signal closed()
 
 	readonly property bool hasAction: root.actionText !== ""
 	implicitWidth: root.maxWidth
@@ -50,8 +51,10 @@ Item {
 	onOpenedChanged: {
 		if (root.opened)
 			hideTimer.restart();
-		else
+		else {
 			hideTimer.stop();
+			root.closed();
+		}
 	}
 
 	M3ESurface {

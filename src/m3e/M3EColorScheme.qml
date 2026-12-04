@@ -9,9 +9,19 @@ QtObject {
 	property real contrastLevel: 0
 	property bool expressive: true
 
-	readonly property var tokens: ColorMath.scheme(
+	property var tokens: ColorMath.scheme(
 		root.seedColor, root.dark, root.contrastLevel)
 	readonly property var colors: root.tokens
+
+	onSeedColorChanged: root.rebuild()
+	onDarkChanged: root.rebuild()
+	onContrastLevelChanged: root.rebuild()
+	Component.onCompleted: root.rebuild()
+
+	function rebuild() {
+		root.tokens = ColorMath.scheme(
+			root.seedColor, root.dark, root.contrastLevel);
+	}
 
 	function color(role) {
 		return root.tokens[role];

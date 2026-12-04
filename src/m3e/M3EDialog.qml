@@ -14,9 +14,15 @@ Item {
 	property bool modal: true
 
 	signal actionClicked(int index)
+	signal closed()
 
 	visible: root.opened
 	z: 1000
+
+	onOpenedChanged: {
+		if (!root.opened)
+			root.closed();
+	}
 
 	function open() {
 		root.opened = true;
