@@ -122,6 +122,13 @@ component set. It is not a shell.
 qml -I src examples/gallery.qml
 ```
 
+## Checks
+
+```sh
+node tests/color-check.js
+QML_IMPORT_PATH=src qmltestrunner -input tests/tst_m3e.qml
+```
+
 ## Notices
 
 The bundled Material Symbols fonts and codepoints are from
