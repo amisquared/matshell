@@ -1,6 +1,7 @@
 module m3e
 depends QtQuick
 depends QtQuick.Effects
+depends QtQuick.Layouts
 
 singleton M3ETheme M3ETheme.qml
 
@@ -38,3 +39,11 @@ M3ENavigationRail M3ENavigationRail.qml
 M3ETopAppBar M3ETopAppBar.qml
 M3ETabs M3ETabs.qml
 M3ESegmentedButton M3ESegmentedButton.qml
+
+M3EProgressLinear M3EProgressLinear.qml
+M3EProgressCircular M3EProgressCircular.qml
+M3ELoadingIndicator M3ELoadingIndicator.qml
+
+M3EDialog M3EDialog.qml
+M3ESnackbar M3ESnackbar.qml
+M3ETooltip M3ETooltip.qml

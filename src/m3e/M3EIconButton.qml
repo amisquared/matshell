@@ -8,6 +8,7 @@ M3EButtonBase {
 	property string size: "medium"
 	property string shape: "full"
 	property string tooltip: ""
+	property bool tooltipVisible: false
 	property bool iconFilled: root.checkable && root.checked
 	property color containerColor: "transparent"
 	property color contentColor: "transparent"
@@ -128,5 +129,27 @@ M3EButtonBase {
 		size: root.iconSize
 		color: root.resolvedContent
 		filled: root.iconFilled
+	}
+
+	Timer {
+		id: tooltipTimer
+		interval: 500
+		running: root.hovered && root.tooltip !== ""
+		onTriggered: root.tooltipVisible = true
+	}
+
+	onHoveredChanged: {
+		if (!root.hovered)
+			root.tooltipVisible = false;
+	}
+
+	onTooltipChanged: {
+		if (root.tooltip === "")
+			root.tooltipVisible = false;
+	}
+
+	M3ETooltip {
+		text: root.tooltip
+		shown: root.tooltipVisible
 	}
 }
