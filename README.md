@@ -115,11 +115,11 @@ states. Buttons, chips, list items, tabs, and navigation items expose
 
 ## Gallery
 
-`examples/gallery.qml` is a plain Qt Quick window that exercises the
-component set. It is not a shell.
+`src/m3e/examples/gallery.qml` is a plain Qt Quick window that exercises
+the component set. It is not a shell.
 
 ```sh
-qml -I src examples/gallery.qml
+qml -I src src/m3e/examples/gallery.qml
 ```
 
 ## Checks
