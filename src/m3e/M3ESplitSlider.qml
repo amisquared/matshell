@@ -63,7 +63,7 @@ Item {
 		(root.height - root.trackThickness) / 2
 	readonly property real innerRadius:
 		Math.max(1, Math.min(root.trackThickness / 2,
-			root.trackThickness * 0.25))
+			root.trackThickness * 0.1))
 
 	readonly property color active: root.enabled ?
 		root.activeColor :
