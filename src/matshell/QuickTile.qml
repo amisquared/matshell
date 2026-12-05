@@ -9,7 +9,7 @@ M3EButtonBase {
 	property string icon: ""
 	property bool active: false
 
-	implicitHeight: 48
+	implicitHeight: 56
 	Accessible.role: Accessible.Button
 	Accessible.name: root.label
 	Accessible.checkable: true
@@ -53,12 +53,12 @@ M3EButtonBase {
 
 	Row {
 		anchors.fill: parent
-		anchors.margins: 10
+		anchors.margins: 8
 		spacing: 8
 
 		Rectangle {
-			width: parent.height /2
-			height: parent.height /2
+			width: 40
+			height: 40
 			radius: width / 2
 			anchors.verticalCenter: parent.verticalCenter
 			color: root.active ?
@@ -77,9 +77,9 @@ M3EButtonBase {
 		}
 
 		Column {
-			width: Math.max(0, parent.width - 44)
+			width: Math.max(0, parent.width - 48)
 			anchors.verticalCenter: parent.verticalCenter
-			spacing: 2
+			spacing: -1
 
 			M3EText {
 				text: root.label
