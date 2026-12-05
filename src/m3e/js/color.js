@@ -192,13 +192,15 @@ function makePalettes(seedHex) {
 	var neutral = palette(hue, 0.006);
 	var neutralVariant = palette(hue, 0.019);
 	var error = palette(27, 0.165);
+	var success = palette(145, 0.165);
 	return {
 		primary: primary,
 		secondary: secondary,
 		tertiary: tertiary,
 		neutral: neutral,
 		neutralVariant: neutralVariant,
-		error: error
+		error: error,
+		success: success
 	};
 }
 
@@ -210,6 +212,7 @@ function buildScheme(seedHex, dark, contrastLevel) {
 	var n = palettes.neutral;
 	var nv = palettes.neutralVariant;
 	var e = palettes.error;
+	var sp = palettes.success;
 	var c = clamp(contrastLevel || 0, 0, 1);
 
 	if (!dark) {
@@ -230,6 +233,10 @@ function buildScheme(seedHex, dark, contrastLevel) {
 			onError: tone(e, 100),
 			errorContainer: tone(e, 90),
 			onErrorContainer: tone(e, 10 - 10 * c),
+			success: tone(sp, 40 - 8 * c),
+			onSuccess: tone(sp, 100),
+			successContainer: tone(sp, 90),
+			onSuccessContainer: tone(sp, 10 - 10 * c),
 			background: tone(n, 98),
 			onBackground: tone(n, 10 - 10 * c),
 			surface: tone(n, 98),
@@ -283,6 +290,10 @@ function buildScheme(seedHex, dark, contrastLevel) {
 		onError: tone(e, 20 - 10 * c),
 		errorContainer: tone(e, 30),
 		onErrorContainer: tone(e, 90 + 10 * c),
+		success: tone(sp, 80 + 8 * c),
+		onSuccess: tone(sp, 20 - 10 * c),
+		successContainer: tone(sp, 30),
+		onSuccessContainer: tone(sp, 90 + 10 * c),
 		background: tone(n, 6),
 		onBackground: tone(n, 90 + 10 * c),
 		surface: tone(n, 6),
