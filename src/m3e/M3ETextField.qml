@@ -162,6 +162,10 @@ Item {
 			font.family: M3ETheme.fontFamily
 			font.pixelSize: 16
 			font.weight: 400
+			font.variableAxes: Object.assign({},
+				M3ETheme.fontVariableAxes, {
+					"opsz": 16
+				})
 			font.letterSpacing: 0.5
 			selectionColor: M3ETheme.colors.primary
 			selectedTextColor: M3ETheme.colors.onPrimary

@@ -26,6 +26,10 @@ Text {
 	font.family: M3ETheme.fontFamily
 	font.pixelSize: root.resolvedSize
 	font.weight: root.resolvedWeight
+	font.variableAxes: Object.assign({},
+		M3ETheme.fontVariableAxes, {
+			"opsz": root.resolvedSize
+		})
 	font.letterSpacing: root.letterSpacingOverride > -999 ?
 		root.letterSpacingOverride : root.typeStyle.tracking
 	lineHeightMode: Text.FixedHeight

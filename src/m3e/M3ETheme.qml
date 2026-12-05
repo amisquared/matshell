@@ -17,7 +17,14 @@ QtObject {
 	property bool expressive: true
 	property var customColors: null
 
-	property string fontFamily: "Noto Sans"
+	readonly property FontLoader uiFont: FontLoader {
+		source: Qt.resolvedUrl(
+			"fonts/GoogleSansFlex/GoogleSansFlex.ttf")
+	}
+
+	property string fontFamily: root.uiFont.status ===
+		FontLoader.Ready ? root.uiFont.name : "Noto Sans"
+	property var fontVariableAxes: ({})
 	property string monoFontFamily: "Noto Sans Mono"
 	property real iconWeight: 400
 	property real iconGrade: 0
