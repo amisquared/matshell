@@ -9,6 +9,7 @@ M3EButtonBase {
 	checkable: true
 	readonly property real trackWidth: 52
 	readonly property real trackHeight: 32
+	property real thumbPadding: 8
 	readonly property real currentThumbSize: {
 		if (root.pressed)
 			return 28;
@@ -90,7 +91,8 @@ M3EButtonBase {
 				height: root.currentThumbSize
 				radius: width / 2
 				x: root.checked ?
-					root.trackWidth - width - 4 : 4
+					root.trackWidth - width - root.thumbPadding :
+					root.thumbPadding
 				anchors.verticalCenter: parent.verticalCenter
 				color: root.thumbColor
 
