@@ -9,6 +9,7 @@ Text {
 	property real lineHeightSize: 0
 	property real letterSpacingOverride: -999
 	property int weightOverride: -1
+	property real weightAxis: -1
 
 	readonly property var typeStyle: M3ETheme.typeStyle(root.role)
 	readonly property real resolvedSize:
@@ -21,15 +22,21 @@ Text {
 		root.weightOverride :
 		Math.min(700, root.typeStyle.weight +
 			(root.emphasized ? 100 : 0))
+	readonly property var resolvedVariableAxes: {
+		var axes = Object.assign({}, M3ETheme.fontVariableAxes, {
+			"opsz": root.resolvedSize
+		})
+		if (root.weightAxis >= 0)
+			axes["wght"] = root.weightAxis
+		return axes
+	}
 
 	color: M3ETheme.colors.onSurface
 	font.family: M3ETheme.fontFamily
 	font.pixelSize: root.resolvedSize
-	font.weight: root.resolvedWeight
-	font.variableAxes: Object.assign({},
-		M3ETheme.fontVariableAxes, {
-			"opsz": root.resolvedSize
-		})
+	font.weight: root.weightAxis >= 0 ?
+		Math.round(root.weightAxis) : root.resolvedWeight
+	font.variableAxes: root.resolvedVariableAxes
 	font.letterSpacing: root.letterSpacingOverride > -999 ?
 		root.letterSpacingOverride : root.typeStyle.tracking
 	lineHeightMode: Text.FixedHeight
