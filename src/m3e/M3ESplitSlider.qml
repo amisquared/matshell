@@ -12,6 +12,9 @@ Item {
 	property real dividerWidth: 4
 	property real endDotSize: 5
 	property real gap: 12
+	property string icon: ""
+	property real iconSize: 18
+	property real iconPadding: 10
 	property color activeColor: M3ETheme.colors.primary
 	property color inactiveColor:
 		M3ETheme.colors.surfaceContainerHighest
@@ -46,10 +49,16 @@ Item {
 	readonly property real dividerX: Math.max(0,
 		Math.min(root.width - root.dividerWidth,
 			root.centerX - root.dividerWidth / 2))
+	readonly property real handleBase:
+		Math.min(root.trackThickness * 2.5, 48)
 	readonly property real dividerHeight:
-		root.pressed ? root.trackThickness * 3 :
-		root.hovered ? root.trackThickness * 2.7 :
-		root.trackThickness * 2.5
+		root.pressed ? root.handleBase + 8 :
+		root.hovered ? root.handleBase + 4 :
+		root.handleBase
+	readonly property real iconCenterX:
+		root.width - root.iconPadding - root.iconSize / 2
+	readonly property bool iconOnActive:
+		root.icon !== "" && root.leftEdge >= root.iconCenterX
 	readonly property real trackY:
 		(root.height - root.trackThickness) / 2
 
@@ -66,7 +75,7 @@ Item {
 		root.endDotColor : "transparent"
 
 	implicitWidth: 240
-	implicitHeight: 48
+	implicitHeight: 56
 	activeFocusOnTab: root.enabled
 	Accessible.role: Accessible.Slider
 	Accessible.name: root.label
@@ -179,7 +188,25 @@ Item {
 		color: root.endDot
 		x: root.width - width - 4
 		y: (root.height - height) / 2
-		visible: root.fraction < 0.999
+		visible: root.icon === "" && root.fraction < 0.999
+	}
+
+	M3EIcon {
+		id: trailingIcon
+
+		width: root.iconSize
+		height: root.iconSize
+		x: root.width - root.iconPadding - width
+		y: (root.height - height) / 2
+		name: root.icon
+		size: root.iconSize
+		color: root.iconOnActive ?
+			M3ETheme.colors.onPrimary :
+			(root.enabled ? M3ETheme.colors.onSurfaceVariant :
+				M3ETheme.withOpacity(
+					M3ETheme.colors.onSurface, 0.38))
+		visible: root.icon !== ""
+		z: 5
 	}
 
 	Rectangle {
