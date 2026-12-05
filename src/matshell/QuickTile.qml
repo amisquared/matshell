@@ -84,6 +84,7 @@ M3EButtonBase {
 			M3EText {
 				text: root.label
 				role: "labelLarge"
+				weightOverride: root.active ? 700 : -1
 				color: root.active ?
 					M3ETheme.colors.onSecondaryContainer :
 					M3ETheme.colors.onSurface
