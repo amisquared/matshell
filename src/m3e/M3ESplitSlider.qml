@@ -61,6 +61,9 @@ Item {
 		root.icon !== "" && root.leftEdge >= root.iconCenterX
 	readonly property real trackY:
 		(root.height - root.trackThickness) / 2
+	readonly property real innerRadius:
+		Math.max(1, Math.min(root.trackThickness / 2,
+			root.trackThickness * 0.25))
 
 	readonly property color active: root.enabled ?
 		root.activeColor :
@@ -166,7 +169,11 @@ Item {
 		y: root.trackY
 		width: root.leftEdge
 		height: root.trackThickness
-		radius: height / 2
+		radius: 0
+		topLeftRadius: height / 2
+		bottomLeftRadius: height / 2
+		topRightRadius: root.innerRadius
+		bottomRightRadius: root.innerRadius
 		color: root.active
 	}
 
@@ -176,7 +183,11 @@ Item {
 		y: root.trackY
 		width: Math.max(0, root.width - root.rightEdge)
 		height: root.trackThickness
-		radius: height / 2
+		radius: 0
+		topLeftRadius: root.innerRadius
+		bottomLeftRadius: root.innerRadius
+		topRightRadius: height / 2
+		bottomRightRadius: height / 2
 		color: root.inactive
 	}
 
