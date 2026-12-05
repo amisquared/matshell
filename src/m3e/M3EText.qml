@@ -26,8 +26,8 @@ Text {
 		var axes = Object.assign({}, M3ETheme.fontVariableAxes, {
 			"opsz": root.resolvedSize
 		})
-		if (root.weightAxis >= 0)
-			axes["wght"] = root.weightAxis
+		axes["wght"] = root.weightAxis >= 0 ?
+			root.weightAxis : root.resolvedWeight
 		return axes
 	}
 
