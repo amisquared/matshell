@@ -22,7 +22,7 @@ M3EButtonBase {
 		default: return 40;
 		}
 	}
-	readonly property real iconSize: {
+	property real iconSize: {
 		switch (root.size) {
 		case "small": return 20;
 		case "xlarge": return 28;
