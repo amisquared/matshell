@@ -84,7 +84,16 @@ M3EButtonBase {
 			M3EText {
 				text: root.label
 				role: "labelLarge"
-				weightOverride: root.active ? 700 : -1
+				weightAxis: root.active ? 600 : 500
+
+				Behavior on weightAxis {
+					NumberAnimation {
+						duration: M3ETheme.motion.short4
+						easing.type:
+							M3ETheme.motion.standard
+					}
+				}
+
 				color: root.active ?
 					M3ETheme.colors.onSecondaryContainer :
 					M3ETheme.colors.onSurface
