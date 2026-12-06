@@ -15,8 +15,8 @@ PanelWindow {
         ListElement { name: "Ami's Redmi K40"; icon: "wifi_tethering"; status: "" }
     }
     visible: opened
-    width: 600
-    height: 200
+    implicitWidth: 600
+    implicitHeight: 200
     color: "transparent"
 
     M3ESurface {

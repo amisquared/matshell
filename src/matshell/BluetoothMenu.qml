@@ -15,8 +15,8 @@ PanelWindow {
         ListElement { name: "R0"; icon: "speaker"; status: "" }
     }
     visible: opened
-    width: 600
-    height: 430
+    implicitWidth: 600
+    implicitHeight: 430
     color: "transparent"
 
     M3ESurface {
