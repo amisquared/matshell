@@ -246,6 +246,7 @@ PanelWindow {
 								root.wifiManager.currentNetwork) :
 							"wifi"
 						altIcon: "wifi"
+						offIcon: "wifi_off"
 						active: root.wifiManager ?
 							root.wifiManager.enabled : false
 						togglesOnClick: false
@@ -260,6 +261,7 @@ PanelWindow {
 							 root.bluetoothManager.connectedName !== "" ?
 								root.bluetoothManager.connectedName : "On")
 						icon: "bluetooth"
+						offIcon: "bluetooth_disabled"
 						active: root.bluetoothManager ?
 							root.bluetoothManager.enabled : false
 						togglesOnClick: false

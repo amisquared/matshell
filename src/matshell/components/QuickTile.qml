@@ -8,6 +8,7 @@ M3EButtonBase {
 	property string subtitle: ""
 	property string icon: ""
 	property string altIcon: ""
+	property string offIcon: ""
 	property bool active: false
 	property bool togglesOnClick: true
 
@@ -33,6 +34,10 @@ M3EButtonBase {
 			M3ETheme.colors.onSurface;
 		ripple.burst(root.pressX, root.pressY);
 	}
+
+	readonly property string effectiveIcon:
+		root.active || root.offIcon === "" ?
+			root.icon : root.offIcon
 
 	M3ESurface {
 		anchors.fill: parent
@@ -78,7 +83,7 @@ M3EButtonBase {
 				M3EIcon {
 					anchors.centerIn: parent
 					size: 24
-					name: root.icon
+					name: root.effectiveIcon
 				}
 				M3EIcon {
 						anchors.centerIn: parent
