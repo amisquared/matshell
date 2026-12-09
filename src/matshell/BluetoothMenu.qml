@@ -87,6 +87,7 @@ Item {
                     readonly property bool connected:
                         device ? device.connected : false
                     implicitHeight: entry.connected ? 64 : 56
+                    visible: root.manager.enabled ? root.manager.enabled : false
 
                     onClicked: {
                         if (!entry.device)

@@ -88,6 +88,7 @@ Item {
                         network ? network.connected : false
                     implicitHeight: entry.connected ? 64 :
                         (network && network.known ? 56 : 48)
+                    visible: root.manager.enabled ? root.manager.enabled : false
 
                     onClicked: {
                         if (!entry.network)
