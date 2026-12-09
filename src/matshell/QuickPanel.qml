@@ -322,59 +322,6 @@ PanelWindow {
 						active: false
 					}
 				}
-
-				M3ECard {
-					width: parent.width
-					height: 88
-					padding: 12
-
-					Row {
-						anchors.fill: parent
-						spacing: 12
-
-						Rectangle {
-							width: 56
-							height: 56
-							radius: 12
-							color: M3ETheme.colors.primaryContainer
-							anchors.verticalCenter: parent.verticalCenter
-
-							M3EIcon {
-								anchors.centerIn: parent
-								name: "music_note"
-								size: 28
-								color: M3ETheme.colors.onPrimaryContainer
-							}
-						}
-
-						Column {
-							width: Math.max(0, parent.width - 140)
-							anchors.verticalCenter: parent.verticalCenter
-							spacing: 2
-
-							M3EText {
-								text: "Now playing"
-								role: "titleSmall"
-								width: parent.width
-								elide: Text.ElideRight
-							}
-
-							M3EText {
-								text: "No media player"
-								role: "bodySmall"
-								color: M3ETheme.colors.onSurfaceVariant
-								width: parent.width
-								elide: Text.ElideRight
-							}
-						}
-
-						M3EIconButton {
-							icon: "play_arrow"
-							size: "small"
-							anchors.verticalCenter: parent.verticalCenter
-						}
-					}
-				}
 			}
 		}
 
