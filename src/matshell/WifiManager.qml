@@ -42,6 +42,17 @@ QtObject {
         return list;
     }
 
+    readonly property var currentNetwork: {
+        for (var i = 0; i < networks.length; i++) {
+        if (networks[i].connected)
+            return networks[i];
+        }
+        return null;
+    }
+
+    readonly property string currentNetworkName:
+        currentNetwork ? currentNetwork.name : ""
+
     function setEnabled(v) {
         Networking.wifiEnabled = v;
     }
