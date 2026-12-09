@@ -1,145 +1,156 @@
-import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import m3e
 
-PanelWindow {
+Item {
     id: root
+    property BluetoothManager manager
     property bool opened: false
-    anchors { top: parent.top; right: parent.right }
+    signal backRequested()
 
-    ListModel {
-        id: deviceModel
-        ListElement { name: "Ami's Redmi K40"; icon: "phone_iphone"; status: "Connected" }
-        ListElement { name: "BT Mouse"; icon: "mouse"; status: "" }
-        ListElement { name: "R0"; icon: "speaker"; status: "" }
+    opacity: opened ? 1 : 0
+    visible: opacity > 0
+    enabled: opened
+
+    transform: Translate {
+        x: opened ? 0 : 24
+
+        Behavior on x {
+            NumberAnimation {
+                duration: M3ETheme.motion.medium1
+                easing.type: M3ETheme.motion.emphasized
+            }
+        }
     }
-    visible: opened
-    implicitWidth: 600
-    implicitHeight: 430
-    color: "transparent"
 
-    M3ESurface {
-		id: shade
+    Behavior on opacity {
+        NumberAnimation {
+            duration: M3ETheme.motion.medium1
+            easing.type: M3ETheme.motion.emphasized
+        }
+    }
 
-		anchors.top: parent.top
-		anchors.topMargin: 4
-		anchors.right: parent.right
-		anchors.rightMargin: 16
-		width: Math.min(400, parent.width - 32)
-		height: Math.min(parent.height - 64, 395)
-		radius: M3ETheme.shapes.extraLarge
-		color: M3ETheme.colors.surfaceContainerLow
-		elevation: 3
-		clipContent: true
+    Flickable {
+        anchors.fill: parent
+        anchors.margins: 16
+        contentWidth: width
+        contentHeight: contentColumn.implicitHeight
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
 
-		Flickable {
-			anchors.fill: parent
-			anchors.margins: 16
-			contentWidth: width
-			contentHeight: contentColumn.implicitHeight
-			clip: true
-			boundsBehavior: Flickable.StopAtBounds
+        Column {
+            id: contentColumn
+            width: parent.width
+            spacing: 12
 
-			Column {
-				id: contentColumn
-				width: parent.width
-				spacing: 12
+            RowLayout {
+                width: parent.width
+                spacing: 8
 
-                RowLayout {
+                M3EIconButton {
+                    icon: "arrow_back"
+                    size: "small"
+                    onClicked: root.backRequested()
+                }
+
+                M3EText {
+                    text: "Bluetooth"
+                    role: "titleLarge"
+                    Layout.fillWidth: true
+                }
+
+                M3ESwitch {
+                    id: bluetoothSwitch
+                    checked: root.manager ? root.manager.enabled : false
+                    onToggled: {
+                        if (root.manager)
+                            root.manager.setEnabled(checked);
+                    }
+                }
+            }
+
+            M3EDivider {
+                color: M3ETheme.colors.outlineVariant
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: 80
+                thickness: 2
+                radius: 8
+            }
+
+            Repeater {
+                model: root.manager ? root.manager.devices : []
+
+                delegate: M3EButtonBase {
+                    id: entry
                     width: parent.width
+                    readonly property var device: modelData
+                    readonly property bool connected:
+                        device ? device.connected : false
+                    implicitHeight: entry.connected ? 64 : 56
 
-                    M3EText {
-                        text: "Bluetooth"
-                        role: "titleLarge"
-                        Layout.fillWidth: true
+                    onClicked: {
+                        if (!entry.device)
+                            return;
+                        if (entry.device.connected)
+                            entry.device.disconnect();
+                        else
+                            entry.device.connect();
                     }
 
-                    M3ESwitch {
-                        id: wifiSwitch
-                        checked: true
+                    M3ESurface {
+                        anchors.fill: parent
+                        radius: M3ETheme.shapes.medium
+                        color: entry.connected ?
+                            M3ETheme.colors.primaryContainer :
+                            "transparent"
                     }
-                }
 
-                M3EDivider {
-                    color: M3ETheme.colors.outlineVariant
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: 80
-                    thickness: 2
-                    radius: 8
-                }
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.margins: 12
+                        spacing: 12
 
-                Repeater {
-                    model: deviceModel
-
-                    delegate: M3EButtonBase {
-                        id: entry
-                        width: parent.width
-                        implicitHeight: model.status !== "" ? 64 : 56
-                        readonly property bool connected:
-                            model.status === "Connected"
-
-                        M3ESurface {
-                            anchors.fill: parent
-                            radius: M3ETheme.shapes.medium
+                        M3EIcon {
+                            name: (root.manager && entry.device) ?
+                                root.manager.getIcon(entry.device.icon) :
+                                "bluetooth"
+                            size: 24
                             color: entry.connected ?
-                                M3ETheme.colors.primaryContainer :
-                                "transparent"
+                                M3ETheme.colors.onPrimaryContainer :
+                                M3ETheme.colors.onSurfaceVariant
                         }
 
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.margins: 12
-                            spacing: 12
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 0
 
-                            M3EIcon {
-                                name: model.icon
-                                size: 24
+                            M3EText {
+                                text: entry.device ?
+                                    (entry.device.name ||
+                                        entry.device.deviceName ||
+                                        entry.device.address) :
+                                    ""
+                                role: "labelLarge"
+                                color: entry.connected ?
+                                    M3ETheme.colors.onPrimaryContainer :
+                                    M3ETheme.colors.onSurface
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+
+                            M3EText {
+                                text: entry.connected ? "Connected" :
+                                    (entry.device && entry.device.paired ?
+                                        "Paired" : "")
+                                role: "bodySmall"
                                 color: entry.connected ?
                                     M3ETheme.colors.onPrimaryContainer :
                                     M3ETheme.colors.onSurfaceVariant
-                            }
-
-                            ColumnLayout {
+                                visible: text !== ""
                                 Layout.fillWidth: true
-                                spacing: 0
-
-                                M3EText {
-                                    text: model.name
-                                    role: "labelLarge"
-                                    color: entry.connected ?
-                                        M3ETheme.colors.onPrimaryContainer :
-                                        M3ETheme.colors.onSurface
-                                    Layout.fillWidth: true
-                                    elide: Text.ElideRight
-                                }
-
-                                M3EText {
-                                    text: model.status
-                                    role: "bodySmall"
-                                    color: entry.connected ?
-                                        M3ETheme.colors.onPrimaryContainer :
-                                        M3ETheme.colors.onSurfaceVariant
-                                    visible: text !== ""
-                                    Layout.fillWidth: true
-                                    elide: Text.ElideRight
-                                }
+                                elide: Text.ElideRight
                             }
                         }
-                    }
-                }
-
-                M3EButtonBase {
-                    width: parent.width
-                    implicitHeight: 40
-
-                    M3EIcon {
-                        name: "chevron_right"
-                        size: 24
-                        color: M3ETheme.colors.onSurfaceVariant
-                        anchors.left: parent.left
-                        anchors.leftMargin: 12
-                        anchors.verticalCenter: parent.verticalCenter
                     }
                 }
             }

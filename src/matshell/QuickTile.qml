@@ -8,6 +8,9 @@ M3EButtonBase {
 	property string subtitle: ""
 	property string icon: ""
 	property bool active: false
+	property bool togglesOnClick: true
+
+	signal activated()
 
 	implicitHeight: 56
 	Accessible.role: Accessible.Button
@@ -16,8 +19,11 @@ M3EButtonBase {
 	Accessible.checked: root.active
 
 	onClicked: {
-		root.active = !root.active;
-		root.toggled(root.active);
+		if (root.togglesOnClick) {
+			root.active = !root.active;
+			root.toggled(root.active);
+		}
+		root.activated();
 	}
 
 	onPressStarted: {

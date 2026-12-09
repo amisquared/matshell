@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
 import m3e
@@ -49,11 +50,13 @@ PanelWindow {
 			tooltip: "Wi-Fi"
 			onClicked: barRoot.quickPanelRequested()
 		}
-		M3EIconButton {
-			size: "small"
-			iconSize: 12
-			icon: "battery_full"
-			tooltip: "Battery"
+		BatteryIcon {
+			visible: UPower.displayDevice !== null
+			level: UPower.displayDevice ?
+				UPower.displayDevice.percentage : 0
+			charging: UPower.displayDevice &&
+				(UPower.displayDevice.state === UPowerDeviceState.Charging ||
+				 UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
 		}
 	}
 }

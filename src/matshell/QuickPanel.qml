@@ -19,10 +19,26 @@ PanelWindow {
 			WlrKeyboardFocus.None)
 
 	property bool opened: false
+	property string activeMenu: ""
+	property var wifiManager: null
+	property var bluetoothManager: null
 	// temp
 	property bool pinned: true
 	// temp
-	property bool passThrough: true
+	property bool passThrough: false
+
+	onOpenedChanged: {
+		if (!root.opened)
+			root.activeMenu = "";
+	}
+
+	function openMenu(name) {
+		root.activeMenu = name;
+	}
+
+	function closeMenu() {
+		root.activeMenu = "";
+	}
 
 	Region { id: emptyInputMask }
 	Region {
@@ -52,7 +68,11 @@ PanelWindow {
 		color: "transparent"
 
 		TapHandler {
-			onTapped: root.close()
+			onTapped: (eventPoint) => {
+				var point = shade.mapFromItem(scrim, eventPoint.position);
+				if (!shade.contains(point))
+					root.close();
+			}
 		}
 	}
 
@@ -73,10 +93,31 @@ PanelWindow {
 		Flickable {
 			anchors.fill: parent
 			anchors.margins: 16
+			opacity: root.activeMenu === "" ? 1 : 0
+			visible: opacity > 0
+			enabled: root.activeMenu === ""
 			contentWidth: width
 			contentHeight: contentColumn.implicitHeight
 			clip: true
 			boundsBehavior: Flickable.StopAtBounds
+
+			transform: Translate {
+				x: root.activeMenu === "" ? 0 : -24
+
+				Behavior on x {
+					NumberAnimation {
+						duration: M3ETheme.motion.medium1
+						easing.type: M3ETheme.motion.emphasized
+					}
+				}
+			}
+
+			Behavior on opacity {
+				NumberAnimation {
+					duration: M3ETheme.motion.medium1
+					easing.type: M3ETheme.motion.emphasized
+				}
+			}
 
 			Column {
 				id: contentColumn
@@ -142,6 +183,8 @@ PanelWindow {
 						Layout.fillWidth: true
 						label: "Wi-Fi"
 						icon: "wifi"
+						togglesOnClick: false
+						onActivated: root.openMenu("wifi")
 					}
 
 					QuickTile {
@@ -150,6 +193,8 @@ PanelWindow {
 						subtitle: "On"
 						icon: "bluetooth"
 						active: true
+						togglesOnClick: false
+						onActivated: root.openMenu("bluetooth")
 					}
 
 					QuickTile {
@@ -249,6 +294,20 @@ PanelWindow {
 					}
 				}
 			}
+		}
+
+		WifiMenu {
+			anchors.fill: parent
+			opened: root.activeMenu === "wifi"
+			manager: root.wifiManager
+			onBackRequested: root.closeMenu()
+		}
+
+		BluetoothMenu {
+			anchors.fill: parent
+			opened: root.activeMenu === "bluetooth"
+			manager: root.bluetoothManager
+			onBackRequested: root.closeMenu()
 		}
 	}
 }
