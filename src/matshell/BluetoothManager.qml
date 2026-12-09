@@ -11,6 +11,15 @@ QtObject {
     readonly property bool discovering: adapter ? adapter.discovering : false
     readonly property var devices: adapter ? adapter.devices.values : []
 
+    readonly property string connectedName: {
+        for (var i = 0; i < devices.length; i++) {
+            var d = devices[i];
+            if (d.connected)
+                return d.name || d.deviceName || d.address || "";
+        }
+        return "";
+    }
+
     function setEnabled(v) {
         if (adapter) adapter.enabled = v;
     }

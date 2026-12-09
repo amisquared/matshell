@@ -182,7 +182,13 @@ PanelWindow {
 					QuickTile {
 						Layout.fillWidth: true
 						label: "Wi-Fi"
+						subtitle: !active ? "Off" :
+							(root.wifiManager &&
+							 root.wifiManager.connectedName !== "" ?
+								root.wifiManager.connectedName : "On")
 						icon: "wifi"
+						active: root.wifiManager ?
+							root.wifiManager.enabled : false
 						togglesOnClick: false
 						onActivated: root.openMenu("wifi")
 					}
@@ -190,9 +196,13 @@ PanelWindow {
 					QuickTile {
 						Layout.fillWidth: true
 						label: "Bluetooth"
-						subtitle: "On"
+						subtitle: !active ? "Off" :
+							(root.bluetoothManager &&
+							 root.bluetoothManager.connectedName !== "" ?
+								root.bluetoothManager.connectedName : "On")
 						icon: "bluetooth"
-						active: true
+						active: root.bluetoothManager ?
+							root.bluetoothManager.enabled : false
 						togglesOnClick: false
 						onActivated: root.openMenu("bluetooth")
 					}

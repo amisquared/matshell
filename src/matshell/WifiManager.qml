@@ -24,6 +24,14 @@ QtObject {
     readonly property bool enabled: Networking.wifiEnabled
     readonly property bool scanning: device ? device.scannerEnabled : false
 
+    readonly property string connectedName: {
+        for (var i = 0; i < networks.length; i++) {
+            if (networks[i].connected)
+                return networks[i].name;
+        }
+        return "";
+    }
+
     readonly property var networks: {
         var list = device ? device.networks.values.slice() : [];
         list.sort(function(a, b) {
