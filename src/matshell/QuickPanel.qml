@@ -10,7 +10,7 @@ PanelWindow {
 	anchors { top: true; left: true; right: true; bottom: true }
 	exclusiveZone: 0
 	color: "transparent"
-	visible: root.opened
+	visible: root.opened || root.closing
 	WlrLayershell.layer: WlrLayer.Overlay
 	WlrLayershell.namespace: "matshell_quicksettings"
 	WlrLayershell.keyboardFocus: root.passThrough ?
@@ -19,6 +19,7 @@ PanelWindow {
 			WlrKeyboardFocus.None)
 
 	property bool opened: false
+	property bool closing: false
 	property string activeMenu: ""
 	property var wifiManager: null
 	property var bluetoothManager: null
@@ -28,10 +29,22 @@ PanelWindow {
 	// temp
 	property bool passThrough: false
 
-	onOpenedChanged: {
-		if (!root.opened)
-			root.activeMenu = "";
+	Timer {
+		id: closeTimer
+		interval: M3ETheme.motion.medium2
+		onTriggered: root.closing = false
 	}
+
+	onOpenedChanged: {
+    if (root.opened) {
+        root.closing = false;
+        closeTimer.stop();
+    } else {
+        root.activeMenu = "";
+        root.closing = true;
+        closeTimer.restart();
+    }
+}
 
 	function openMenu(name) {
 		root.activeMenu = name;
@@ -90,6 +103,35 @@ PanelWindow {
 		color: M3ETheme.colors.surfaceContainerLow
 		elevation: 3
 		clipContent: true
+
+		opacity: root.opened ? 1 : 0
+		scale: root.opened ? 1 : 0.96
+		transformOrigin: Item.TopRight
+
+		transform: Translate {
+			y: root.opened ? 0 : -12
+
+			Behavior on y {
+				NumberAnimation {
+					duration: M3ETheme.motion.medium2
+					easing.type: M3ETheme.motion.emphasized
+				}
+			}
+		}
+
+		Behavior on opacity {
+			NumberAnimation {
+				duration: M3ETheme.motion.medium2
+				easing.type: M3ETheme.motion.emphasized
+			}
+		}
+
+		Behavior on scale {
+			NumberAnimation {
+				duration: M3ETheme.motion.medium2
+				easing.type: M3ETheme.motion.emphasized
+			}
+		}
 
 		Flickable {
 			anchors.fill: parent
