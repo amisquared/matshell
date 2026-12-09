@@ -238,7 +238,12 @@ PanelWindow {
 							(root.wifiManager &&
 							 root.wifiManager.connectedName !== "" ?
 								root.wifiManager.connectedName : "On")
-						icon: "wifi"
+						icon: root.wifiManager &&
+							root.wifiManager.currentNetwork ?
+							root.wifiManager.getIcon(
+								root.wifiManager.currentNetwork) :
+							"wifi"
+						altIcon: "wifi"
 						active: root.wifiManager ?
 							root.wifiManager.enabled : false
 						togglesOnClick: false

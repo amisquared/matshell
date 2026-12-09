@@ -7,6 +7,7 @@ M3EButtonBase {
 	property string label: ""
 	property string subtitle: ""
 	property string icon: ""
+	property string altIcon: ""
 	property bool active: false
 	property bool togglesOnClick: true
 
@@ -72,13 +73,20 @@ M3EButtonBase {
 					M3ETheme.colors.onSecondaryContainer, 0.12) :
 				M3ETheme.colors.surfaceContainerHighest
 
-			M3EIcon {
+			Item {
 				anchors.centerIn: parent
-				name: root.icon
-				size: 24
-				color: root.active ?
-					M3ETheme.colors.onSecondaryContainer :
-					M3ETheme.colors.onSurfaceVariant
+				M3EIcon {
+					anchors.centerIn: parent
+					size: 24
+					name: root.icon
+				}
+				M3EIcon {
+						anchors.centerIn: parent
+						name: root.altIcon ? root.altIcon : ""
+						size: 24
+						color: M3ETheme.colors.onSurfaceVariant
+						opacity: 0.25
+				}
 			}
 		}
 

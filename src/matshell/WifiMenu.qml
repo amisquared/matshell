@@ -112,12 +112,25 @@ Item {
                         anchors.margins: 12
                         spacing: 12
 
-                        M3EIcon {
-                            name: root.manager ? root.manager.getIcon(entry.network) : "wifi"
-                            size: 24
-                            color: entry.connected ?
-                                M3ETheme.colors.onPrimaryContainer :
-                                M3ETheme.colors.onSurfaceVariant
+                        Item {
+                            implicitHeight: 32
+                            implicitWidth: 32
+                            M3EIcon {
+                                anchors.centerIn: parent
+                                size: 24
+                                name: root.manager &&
+                                    root.manager.currentNetwork ?
+                                    root.manager.getIcon(
+                                        root.manager.currentNetwork) :
+                                    "wifi"
+                            }
+                            M3EIcon {
+                                anchors.centerIn: parent
+                                name: "wifi"
+                                size: 24
+                                color: M3ETheme.colors.onSurfaceVariant
+                                opacity: 0.25
+                            }
                         }
 
                         ColumnLayout {
