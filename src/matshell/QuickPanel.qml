@@ -26,10 +26,14 @@ PanelWindow {
 	property var wifiManager: null
 	property var bluetoothManager: null
 	property var pipewireManager: null
-	// temp
-	property bool pinned: false
-	// temp
-	property bool passThrough: false
+
+	readonly property real activeContentHeight: {
+		if (root.activeMenu === "wifi")
+			return wifiMenu.contentHeight;
+		if (root.activeMenu === "bluetooth")
+			return bluetoothMenu.contentHeight;
+		return contentColumn.implicitHeight + 32;
+	}
 
 	Timer {
 		id: closeTimer
@@ -38,15 +42,15 @@ PanelWindow {
 	}
 
 	onOpenedChanged: {
-    if (root.opened) {
-        root.closing = false;
-        closeTimer.stop();
-    } else {
-        root.activeMenu = "";
-        root.closing = true;
-        closeTimer.restart();
-    }
-}
+		if (root.opened) {
+			root.closing = false;
+			closeTimer.stop();
+		} else {
+			root.activeMenu = "";
+			root.closing = true;
+			closeTimer.restart();
+		}
+	}
 
 	function openMenu(name) {
 		root.activeMenu = name;
@@ -100,7 +104,7 @@ PanelWindow {
 		anchors.right: parent.right
 		anchors.rightMargin: 16
 		width: Math.min(400, parent.width - 32)
-		height: Math.min(parent.height - 64, 395)
+		height: Math.min(root.activeContentHeight, parent.height - 64)
 		radius: M3ETheme.shapes.extraLarge
 		color: M3ETheme.colors.surfaceContainerLow
 		elevation: 3
@@ -135,6 +139,13 @@ PanelWindow {
 			}
 		}
 
+		Behavior on height {
+			NumberAnimation {
+				duration: M3ETheme.motion.medium2
+				easing.type: M3ETheme.motion.emphasized
+			}
+		}
+
 		Flickable {
 			anchors.fill: parent
 			anchors.margins: 16
@@ -142,7 +153,7 @@ PanelWindow {
 			visible: opacity > 0
 			enabled: root.activeMenu === ""
 			contentWidth: width
-			contentHeight: contentColumn.implicitHeight
+			contentHeight: contentColumn.implicitHeight + 32
 			clip: true
 			boundsBehavior: Flickable.StopAtBounds
 
