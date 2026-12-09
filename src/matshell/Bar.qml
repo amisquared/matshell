@@ -49,7 +49,7 @@ PanelWindow {
 		
 		M3EButtonBase {
 			id: statusButton
-			implicitWidth: statusRow.implicitWidth + 16
+			implicitWidth: statusRow.implicitWidth
 			implicitHeight: 32
 			Accessible.name: "System status"
 
@@ -67,7 +67,7 @@ PanelWindow {
 				anchors.centerIn: parent
 				spacing: 8
 
-				M3EButtonBase {
+				Item {
 					implicitWidth: 32
 					implicitHeight: 32
 					M3EIcon {
@@ -98,6 +98,7 @@ PanelWindow {
 						(UPower.displayDevice.state === UPowerDeviceState.Charging ||
 						UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
 				}
+				Item { implicitWidth: 2 }
 			}
 		}
 	}
