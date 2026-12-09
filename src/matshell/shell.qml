@@ -10,6 +10,7 @@ ShellRoot {
 
 	WifiManager { id: wifiManager }
 	BluetoothManager { id: bluetoothManager }
+	BrightnessManager { id: brightnessManager }
 	PipewireManager { id: pipewireManager }
 	
 	Bar { 
@@ -23,6 +24,7 @@ ShellRoot {
 		id: quickPanel
 		opened: true
 		bluetoothManager: bluetoothManager
+		brightnessManager: brightnessManager
 		wifiManager: wifiManager
 		pipewireManager: pipewireManager
 	}
