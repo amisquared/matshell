@@ -6,11 +6,18 @@ ShellRoot {
 	Component.onCompleted: {
 		M3ETheme.mode = "dark";
 	}
-	
-	Bar { id: bar }
+
 	WifiManager { id: wifiManager }
 	BluetoothManager { id: bluetoothManager }
 	PipewireManager { id: pipewireManager }
+	
+	Bar { 
+		id: bar 
+		bluetoothManager: bluetoothManager
+		wifiManager: wifiManager
+		pipewireManager: pipewireManager
+	}
+	
 	QuickPanel {
 		id: quickPanel
 		opened: true

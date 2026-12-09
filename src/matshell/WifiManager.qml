@@ -72,11 +72,11 @@ QtObject {
         if (!network)
             return "wifi";
 
-        if (network.signalStrength > 75)
+        if (network.signalStrength > 0.75)
             return "wifi";
-        if (network.signalStrength > 50)
+        if (network.signalStrength > 0.5)
             return "wifi_2_bar";
-        if (network.signalStrength > 25)
+        if (network.signalStrength > 0.25)
             return "wifi_1_bar";
         return "signal_wifi_0_bar";
     }

@@ -24,7 +24,7 @@ PanelWindow {
 	property var bluetoothManager: null
 	property var pipewireManager: null
 	// temp
-	property bool pinned: true
+	property bool pinned: false
 	// temp
 	property bool passThrough: false
 

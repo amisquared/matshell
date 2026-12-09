@@ -15,6 +15,10 @@ PanelWindow {
 	WlrLayershell.layer: WlrLayer.Top
 	WlrLayershell.namespace: "matshell_status"
 
+	property var wifiManager: null
+	property var bluetoothManager: null
+	property var pipewireManager: null
+
 	property int unreadCount: 0
 	signal quickPanelRequested()
 
@@ -42,21 +46,59 @@ PanelWindow {
 		M3EBadge { count: barRoot.unreadCount }
 
 		Item { Layout.fillWidth: true }
+		
+		M3EButtonBase {
+			id: statusButton
+			implicitWidth: statusRow.implicitWidth + 16
+			implicitHeight: 32
+			Accessible.name: "System status"
 
-		M3EIconButton {
-			size: "small"
-			iconSize: 12
-			icon: "wifi"
-			tooltip: "Wi-Fi"
 			onClicked: barRoot.quickPanelRequested()
-		}
-		BatteryIcon {
-			visible: UPower.displayDevice !== null
-			level: UPower.displayDevice ?
-				UPower.displayDevice.percentage : 0
-			charging: UPower.displayDevice &&
-				(UPower.displayDevice.state === UPowerDeviceState.Charging ||
-				 UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
+
+			M3ESurface {
+				anchors.fill: parent
+				radius: height / 2
+				color: statusButton.pressed || statusButton.hovered ?
+					M3ETheme.colors.surfaceContainerHigh : "transparent"
+			}
+
+			RowLayout {
+				id: statusRow
+				anchors.centerIn: parent
+				spacing: 8
+
+				M3EButtonBase {
+					implicitWidth: 32
+					implicitHeight: 32
+					M3EIcon {
+						anchors.centerIn: parent
+						size: 12
+						name: barRoot.wifiManager &&
+							barRoot.wifiManager.currentNetwork ?
+							barRoot.wifiManager.getIcon(
+								barRoot.wifiManager.currentNetwork) :
+							"wifi_off"
+						visible: barRoot.wifiManager !== null
+					}
+					M3EIcon {
+						anchors.centerIn: parent
+						name: "wifi"
+						size: 12
+						color: M3ETheme.colors.onSurfaceVariant
+						opacity: 0.25
+						visible: barRoot.wifiManager !== null
+					}
+				}
+				BatteryIcon {
+					Layout.alignment: Qt.AlignVCenter
+					visible: UPower.displayDevice !== null
+					level: UPower.displayDevice ?
+						UPower.displayDevice.percentage : 0
+					charging: UPower.displayDevice &&
+						(UPower.displayDevice.state === UPowerDeviceState.Charging ||
+						UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
+				}
+			}
 		}
 	}
 }
