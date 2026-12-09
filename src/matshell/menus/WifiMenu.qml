@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
 import m3e
+import matshell.services
 
 Item {
     id: root
-    property BluetoothManager manager
+    property WifiManager manager
     property bool opened: false
     signal backRequested()
 
@@ -54,13 +55,13 @@ Item {
                 }
 
                 M3EText {
-                    text: "Bluetooth"
+                    text: "Wi-Fi"
                     role: "titleLarge"
                     Layout.fillWidth: true
                 }
 
                 M3ESwitch {
-                    id: bluetoothSwitch
+                    id: wifiSwitch
                     checked: root.manager ? root.manager.enabled : false
                     onToggled: {
                         if (root.manager)
@@ -78,24 +79,25 @@ Item {
             }
 
             Repeater {
-                model: root.manager ? root.manager.devices : []
+                model: root.manager ? root.manager.networks : []
 
                 delegate: M3EButtonBase {
                     id: entry
                     width: parent.width
-                    readonly property var device: modelData
+                    readonly property var network: modelData
                     readonly property bool connected:
-                        device ? device.connected : false
-                    implicitHeight: entry.connected ? 64 : 56
+                        network ? network.connected : false
+                    implicitHeight: entry.connected ? 64 :
+                        (network && network.known ? 56 : 48)
                     visible: root.manager.enabled ? root.manager.enabled : false
 
                     onClicked: {
-                        if (!entry.device)
+                        if (!entry.network)
                             return;
-                        if (entry.device.connected)
-                            entry.device.disconnect();
+                        if (entry.network.connected)
+                            entry.network.disconnect();
                         else
-                            entry.device.connect();
+                            entry.network.connect();
                     }
 
                     M3ESurface {
@@ -111,14 +113,25 @@ Item {
                         anchors.margins: 12
                         spacing: 12
 
-                        M3EIcon {
-                            name: (root.manager && entry.device) ?
-                                root.manager.getIcon(entry.device.icon) :
-                                "bluetooth"
-                            size: 24
-                            color: entry.connected ?
-                                M3ETheme.colors.onPrimaryContainer :
-                                M3ETheme.colors.onSurfaceVariant
+                        Item {
+                            implicitHeight: 32
+                            implicitWidth: 32
+                            M3EIcon {
+                                anchors.centerIn: parent
+                                size: 24
+                                name: root.manager &&
+                                    root.manager.currentNetwork ?
+                                    root.manager.getIcon(
+                                        root.manager.currentNetwork) :
+                                    "wifi"
+                            }
+                            M3EIcon {
+                                anchors.centerIn: parent
+                                name: "wifi"
+                                size: 24
+                                color: M3ETheme.colors.onSurfaceVariant
+                                opacity: 0.25
+                            }
                         }
 
                         ColumnLayout {
@@ -126,11 +139,7 @@ Item {
                             spacing: 0
 
                             M3EText {
-                                text: entry.device ?
-                                    (entry.device.name ||
-                                        entry.device.deviceName ||
-                                        entry.device.address) :
-                                    ""
+                                text: entry.network ? entry.network.name : ""
                                 role: "labelLarge"
                                 color: entry.connected ?
                                     M3ETheme.colors.onPrimaryContainer :
@@ -140,9 +149,8 @@ Item {
                             }
 
                             M3EText {
-                                text: entry.connected ? "Connected" :
-                                    (entry.device && entry.device.paired ?
-                                        "Paired" : "")
+                                text: entry.connected ? "Connected" : 
+                                    (entry.network && entry.network.known ? "Saved" : "")
                                 role: "bodySmall"
                                 color: entry.connected ?
                                     M3ETheme.colors.onPrimaryContainer :

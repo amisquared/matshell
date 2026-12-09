@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import m3e
+import matshell.services
 
 ShellRoot {
 	Component.onCompleted: {

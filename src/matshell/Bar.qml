@@ -4,6 +4,7 @@ import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
 import m3e
+import matshell.components
 
 PanelWindow {
 	id: barRoot

@@ -1,0 +1,6 @@
+module matshell.services
+
+BluetoothManager BluetoothManager.qml
+BrightnessManager BrightnessManager.qml
+PipewireManager PipewireManager.qml
+WifiManager WifiManager.qml

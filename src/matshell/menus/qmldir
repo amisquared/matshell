@@ -1,0 +1,4 @@
+module matshell.menus
+
+BluetoothMenu BluetoothMenu.qml
+WifiMenu WifiMenu.qml
