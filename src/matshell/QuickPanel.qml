@@ -22,6 +22,7 @@ PanelWindow {
 	property string activeMenu: ""
 	property var wifiManager: null
 	property var bluetoothManager: null
+	property var pipewireManager: null
 	// temp
 	property bool pinned: true
 	// temp
@@ -170,7 +171,16 @@ PanelWindow {
 					trackThickness: 40
 					from: 0
 					to: 100
-					value: 40
+					stepSize: 1
+					value: root.pipewireManager ?
+						root.pipewireManager.volume : 0
+
+					onValueChanged: {
+						if (!pressed && !dragging)
+							return;
+						if (root.pipewireManager)
+							root.pipewireManager.setVolume(value);
+					}
 				}
 
 				GridLayout {

@@ -10,11 +10,13 @@ ShellRoot {
 	Bar { id: bar }
 	WifiManager { id: wifiManager }
 	BluetoothManager { id: bluetoothManager }
+	PipewireManager { id: pipewireManager }
 	QuickPanel {
 		id: quickPanel
 		opened: true
 		bluetoothManager: bluetoothManager
 		wifiManager: wifiManager
+		pipewireManager: pipewireManager
 	}
 
 	Connections {
