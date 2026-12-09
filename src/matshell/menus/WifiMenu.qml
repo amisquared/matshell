@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import m3e
+import matshell.m3e
 import matshell.services
 
 Item {

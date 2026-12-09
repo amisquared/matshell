@@ -1,5 +1,5 @@
 import QtQuick
-import m3e
+import matshell.m3e
 
 M3EButtonBase {
 	id: root

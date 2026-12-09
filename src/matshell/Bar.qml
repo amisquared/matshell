@@ -3,7 +3,7 @@ import Quickshell.Wayland
 import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
-import m3e
+import matshell.m3e
 import matshell.components
 
 PanelWindow {

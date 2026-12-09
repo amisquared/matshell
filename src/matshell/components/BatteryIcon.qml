@@ -1,5 +1,5 @@
 import QtQuick
-import m3e
+import matshell.m3e
 
 Item {
 	id: root

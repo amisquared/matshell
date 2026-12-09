@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
-import m3e
+import matshell.m3e
 import matshell.components
 import matshell.menus
 
