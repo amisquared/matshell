@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import matshell.m3e
 import matshell.services
+import matshell.components
 
 ShellRoot {
 	Component.onCompleted: {
@@ -12,6 +13,7 @@ ShellRoot {
 	BluetoothManager { id: bluetoothManager }
 	BrightnessManager { id: brightnessManager }
 	PipewireManager { id: pipewireManager }
+	MprisHandler { id: mprisHandler }
 	
 	Bar { 
 		id: bar 
@@ -27,6 +29,11 @@ ShellRoot {
 		brightnessManager: brightnessManager
 		wifiManager: wifiManager
 		pipewireManager: pipewireManager
+		mprisHandler: mprisHandler
+	}
+
+	MusicCarousel {
+		mpris: mprisHandler
 	}
 
 	Connections {

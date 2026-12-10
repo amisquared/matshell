@@ -27,6 +27,7 @@ PanelWindow {
 	property var bluetoothManager: null
 	property var brightnessManager: null
 	property var pipewireManager: null
+	property var mprisHandler: null
 
 	readonly property real activeContentHeight: {
 		if (root.activeMenu === "wifi")
@@ -323,6 +324,10 @@ PanelWindow {
 						icon: "mic_off"
 						active: false
 					}
+				}
+				MusicCarousel {
+					width: parent.width
+					mpris: root.mprisHandler
 				}
 			}
 		}

@@ -3,3 +3,4 @@ module matshell.components
 BatteryIcon BatteryIcon.qml
 QuickButton QuickButton.qml
 QuickTile QuickTile.qml
+MusicCarousel MusicCarousel.qml
