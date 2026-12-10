@@ -14,12 +14,14 @@ ShellRoot {
 	BrightnessManager { id: brightnessManager }
 	PipewireManager { id: pipewireManager }
 	MprisHandler { id: mprisHandler }
+	NotificationService { id: notificationService }
 	
 	Bar { 
 		id: bar 
 		bluetoothManager: bluetoothManager
 		wifiManager: wifiManager
 		pipewireManager: pipewireManager
+		unreadCount: notificationService.count
 	}
 	
 	QuickPanel {
@@ -30,6 +32,7 @@ ShellRoot {
 		wifiManager: wifiManager
 		pipewireManager: pipewireManager
 		mprisHandler: mprisHandler
+		notificationService: notificationService
 	}
 
 	MusicCarousel {
@@ -40,6 +43,10 @@ ShellRoot {
 		target: bar
 		function onQuickPanelRequested() {
 			quickPanel.toggle();
+		}
+		function onNotificationPanelRequested() {
+			quickPanel.open();
+			quickPanel.openMenu("notifications");
 		}
 	}
 }

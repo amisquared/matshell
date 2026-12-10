@@ -22,6 +22,7 @@ PanelWindow {
 
 	property int unreadCount: 0
 	signal quickPanelRequested()
+	signal notificationPanelRequested()
 
 	RowLayout {
 		anchors.fill: parent
@@ -30,21 +31,49 @@ PanelWindow {
 		spacing: 8
 
 		SystemClock { id: clock }
-		M3EText {
-			text: Qt.formatDateTime(clock.date, "HH:mm")
-			role: "labelMedium"
-			weightAxis: 600
-			color: M3ETheme.colors.onSurface
-		}
+		M3EButtonBase {
+			id: clockButton
+			implicitWidth: clockRow.implicitWidth
+			implicitHeight: 32
+			Accessible.role: Accessible.Button
+			Accessible.name: "Notifications"
 
-		M3EText {
-			text: Qt.formatDateTime(clock.date, "ddd, MMM dd")
-			role: "labelMedium"
-			weightAxis: 500
-			color: M3ETheme.colors.onSurface
-		}
+			onClicked: barRoot.notificationPanelRequested()
 
-		M3EBadge { count: barRoot.unreadCount }
+			M3ESurface {
+				anchors.fill: parent
+				radius: height / 2
+				color: clockButton.pressed || clockButton.hovered ?
+					M3ETheme.colors.surfaceContainerHigh :
+					"transparent"
+			}
+
+			RowLayout {
+				id: clockRow
+				anchors.centerIn: parent
+				spacing: 6
+
+				M3EText {
+					text: Qt.formatDateTime(clock.date, "HH:mm")
+					role: "labelMedium"
+					weightAxis: 600
+					color: M3ETheme.colors.onSurface
+				}
+				M3EText {
+					text: Qt.formatDateTime(clock.date, "ddd, MMM dd")
+					role: "labelMedium"
+					weightAxis: 500
+					color: M3ETheme.colors.onSurface
+				}
+			}
+
+			M3EBadge {
+				count: barRoot.unreadCount
+				anchors.top: parent.top
+				anchors.right: parent.right
+				z: 1
+			}
+		}
 
 		Item { Layout.fillWidth: true }
 		

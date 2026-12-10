@@ -28,12 +28,15 @@ PanelWindow {
 	property var brightnessManager: null
 	property var pipewireManager: null
 	property var mprisHandler: null
+	property var notificationService: null
 
 	readonly property real activeContentHeight: {
 		if (root.activeMenu === "wifi")
 			return wifiMenu.contentHeight;
 		if (root.activeMenu === "bluetooth")
 			return bluetoothMenu.contentHeight;
+		if (root.activeMenu === "notifications")
+			return notificationMenu.contentHeight;
 		return contentColumn.implicitHeight + 32;
 	}
 
@@ -343,6 +346,13 @@ PanelWindow {
 			anchors.fill: parent
 			opened: root.activeMenu === "bluetooth"
 			manager: root.bluetoothManager
+			onBackRequested: root.closeMenu()
+		}
+
+		NotificationMenu {
+			anchors.fill: parent
+			opened: root.activeMenu === "notifications"
+			service: root.notificationService
 			onBackRequested: root.closeMenu()
 		}
 	}
