@@ -53,6 +53,8 @@ PanelWindow {
 				anchors.centerIn: parent
 				spacing: 6
 
+				Item { implicitWidth: 4 }
+
 				M3EText {
 					text: Qt.formatDateTime(clock.date, "HH:mm")
 					role: "labelMedium"
@@ -65,6 +67,9 @@ PanelWindow {
 					weightAxis: 500
 					color: M3ETheme.colors.onSurface
 				}
+
+				Item { implicitWidth: 4 }
+
 			}
 
 			M3EBadge {
