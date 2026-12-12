@@ -15,6 +15,10 @@ ShellRoot {
 	PipewireManager { id: pipewireManager }
 	MprisHandler { id: mprisHandler }
 	NotificationService { id: notificationService }
+	LevelSliderToast {
+		pipewire: pipewireManager
+		brightness: brightnessManager
+	}
 	
 	Bar { 
 		id: bar 
