@@ -28,6 +28,8 @@ ShellRoot {
 		unreadCount: notificationService.count
 	}
 	
+	Taskbar {}
+
 	QuickPanel {
 		id: quickPanel
 		opened: true
