@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import matshell.m3e
 import matshell.services
@@ -16,6 +17,7 @@ ShellRoot {
 	MprisHandler { id: mprisHandler }
 	NotificationService { id: notificationService }
 	LevelSliderToast {
+		id: levelToast
 		pipewire: pipewireManager
 		brightness: brightnessManager
 	}
@@ -42,6 +44,33 @@ ShellRoot {
 	MusicCarousel {
 		mpris: mprisHandler
 	}
+
+	property var ipc: IpcHandler {
+        target: "matshell"
+
+        property real volumeLevel: pipewireManager ? pipewireManager.volume : 0
+        	property bool muted: pipewireManager.pipewire ? pipewireManager.muted : false
+		property real brightnessLevel:
+			brightnessManager ? brightnessManager.percent : 0
+
+		function showVolume(): void {
+			levelToast.level = "volume";
+			levelToast.reveal();
+		}
+
+		function showBrightness(): void {
+			levelToast.level = "brightness";
+			levelToast.reveal();
+		}
+
+		function setVolume(value: real): void {
+			levelToast.setVolume(value);
+		}
+
+		function setBrightness(value: real): void {
+			levelToast.setBrightness(value);
+		}
+    }
 
 	Connections {
 		target: bar

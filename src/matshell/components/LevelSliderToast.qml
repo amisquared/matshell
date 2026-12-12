@@ -108,31 +108,4 @@ PanelWindow {
             !slider.pressed && !slider.dragging
         onTriggered: root.activeManager.refresh() 
     }
-
-    property var ipc: IpcHandler {
-        target: "matshell"
-
-        property real volumeLevel: root.pipewire ? root.pipewire.volume : 0
-        	property bool muted: root.pipewire ? root.pipewire.muted : false
-		property real brightnessLevel:
-			root.brightness ? root.brightness.percent : 0
-
-		function showVolume(): void {
-			root.level = "volume";
-			root.reveal();
-		}
-
-		function showBrightness(): void {
-			root.level = "brightness";
-			root.reveal();
-		}
-
-		function setVolume(value: real): void {
-			root.setVolume(value);
-		}
-
-		function setBrightness(value: real): void {
-			root.setBrightness(value);
-		}
-    }
 }
