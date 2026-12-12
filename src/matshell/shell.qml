@@ -6,16 +6,14 @@ import matshell.services
 import matshell.components
 
 ShellRoot {
-	Component.onCompleted: {
-		M3ETheme.mode = "dark";
-	}
-
 	WifiManager { id: wifiManager }
 	BluetoothManager { id: bluetoothManager }
 	BrightnessManager { id: brightnessManager }
 	PipewireManager { id: pipewireManager }
 	MprisHandler { id: mprisHandler }
 	NotificationService { id: notificationService }
+	WallpaperService { id: wallpaperService }
+	Wallpaper { path: wallpaperService.path }
 	LevelSliderToast {
 		id: levelToast
 		pipewire: pipewireManager
@@ -70,6 +68,10 @@ ShellRoot {
 		function setBrightness(value: real): void {
 			levelToast.setBrightness(value);
 		}
+
+		function setWallpaper(path: string): void {
+			wallpaperService.setWallpaper(path);
+		}
     }
 
 	Connections {
@@ -80,6 +82,25 @@ ShellRoot {
 		function onNotificationPanelRequested() {
 			quickPanel.open();
 			quickPanel.openMenu("notifications");
+		}
+	}
+
+	FileView {
+		id: themeFile
+		path: Paths.themeFile
+		watchChanges: true
+
+		onFileChanged: reload()
+		onLoaded: apply()
+		onTextChanged: apply()
+
+		function apply() {
+			const lines = themeFile.text().trim().split("\n");
+			const hex = lines[0].trim();
+			if (/^#[0-9a-fA-F]{6}$/.test(hex))
+				M3ETheme.seedColor = hex;
+			if (lines[1] === "dark" || lines[1] === "light")
+				M3ETheme.mode = lines[1].trim();
 		}
 	}
 }

@@ -1,0 +1,8 @@
+[config]
+version_check = false
+caching = true
+prefer = "saturation"
+
+[templates.matshell]
+input_path = '~/.config/matugen/templates/matshell.txt'
+output_path = '~/.cache/matshell/theme.txt'

@@ -6,3 +6,5 @@ PipewireManager PipewireManager.qml
 WifiManager WifiManager.qml
 MprisHandler MprisHandler.qml
 NotificationService NotificationService.qml
+WallpaperService WallpaperService.qml
+singleton Paths Paths.qml

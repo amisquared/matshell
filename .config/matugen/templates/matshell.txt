@@ -1,0 +1,2 @@
+{{ colors.source_color.default.hex }}
+<* if {{ is_dark_mode }} *>dark<* else *>light<* endif *>

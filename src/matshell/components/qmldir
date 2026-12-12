@@ -6,3 +6,4 @@ QuickTile QuickTile.qml
 MusicCarousel MusicCarousel.qml
 NotificationCard NotificationCard.qml
 LevelSliderToast LevelSliderToast.qml
+Wallpaper Wallpaper.qml
