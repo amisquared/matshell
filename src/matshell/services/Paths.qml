@@ -13,6 +13,7 @@ QtObject {
     readonly property string cacheDir: cacheHome + "/matshell"
     readonly property string wallpaperState: cacheDir + "/wallpaper.txt"
     readonly property string themeFile: cacheDir + "/theme.txt"
+    readonly property string settingsFile: configHome + "/matshell/settings.json"
 
     readonly property string matugenConfig: configHome + "/matugen/config.toml"
     readonly property string matugenTemplates: configHome + "/matugen/templates"
