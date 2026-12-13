@@ -7,3 +7,4 @@ MusicCarousel MusicCarousel.qml
 NotificationCard NotificationCard.qml
 LevelSliderToast LevelSliderToast.qml
 Wallpaper Wallpaper.qml
+NotificationPopups NotificationPopups.qml

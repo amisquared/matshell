@@ -3,8 +3,10 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
+import QtQml.Models
 import matshell.m3e
 import matshell.components
+import matshell.services
 
 PanelWindow {
 	id: barRoot
@@ -20,6 +22,22 @@ PanelWindow {
 	property real cornerRadius: Math.min(12, barRoot.barSize / 2)
 	property color bezelColor: M3ETheme.colors.surfaceContainerLow
 
+	SortFilterProxyModel {
+		id: workspaceWindows
+
+		model: NiriService.windows
+		filters: [
+			ValueFilter {
+				roleName: "workspaceId"
+				value: NiriService.focusedWindow ? NiriService.focusedWindow.workspaceId : -1
+			}
+		]
+		sorters: [
+			RoleSorter { roleName: "columnIndex" },
+			RoleSorter { roleName: "tileIndex" }
+		]
+	}
+
 	M3ESurface {
 		id: surface
 		anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
@@ -27,6 +45,48 @@ PanelWindow {
 		radius: 0
 		color: barRoot.bezelColor
 
+		RowLayout {
+			anchors.centerIn: parent
+			spacing: 4
+
+			M3EIconButton {
+				icon: "apps"
+			}
+
+			Repeater {
+				model: workspaceWindows
+
+				delegate: M3EButtonBase {
+					id: windowButton
+					Layout.preferredWidth: barRoot.barSize
+					Layout.preferredHeight: barRoot.barSize
+					Accessible.name: model.title
+
+					onClicked: NiriService.focusWindow(model.id)
+
+					M3ESurface {
+						anchors.fill: parent
+						radius: height / 2
+						color: windowButton.pressed ?
+							M3ETheme.colors.surfaceContainerHighest :
+							windowButton.hovered ?
+								M3ETheme.colors.surfaceContainerHigh :
+								model.isFocused ?
+									M3ETheme.colors.secondaryContainer :
+									"transparent"
+					}
+
+					Image {
+						anchors.centerIn: parent
+						source: model.iconPath ? "file://" + model.iconPath : ""
+						sourceSize.width: 22
+						sourceSize.height: 22
+						smooth: true
+						visible: model.iconPath !== ""
+					}
+				}
+			}
+		}
 	}
 
 	Shape {

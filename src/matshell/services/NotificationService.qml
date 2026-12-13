@@ -12,6 +12,46 @@ QtObject {
     readonly property int count:
         server.trackedNotifications.values.length
 
+    property bool dnd: false
+
+    // Notifications currently shown as popups, newest first. A ListModel
+    // inserts/removes rows incrementally, so adding one doesn't reset the
+    // whole list (which would rebuild and re-animate every open popup).
+    property ListModel popups: ListModel {}
+
+    onDndChanged: {
+        if (root.dnd)
+            root.popups.clear()
+    }
+
+    function _popupIndex(n) {
+        for (let i = 0; i < root.popups.count; i++)
+            if (root.popups.get(i).n === n)
+                return i
+        return -1
+    }
+
+    function addPopup(n) {
+        if (root.dnd || root._popupIndex(n) !== -1)
+            return
+        root.popups.insert(0, { n: n })
+    }
+
+    function dropPopup(n) {
+        const i = root._popupIndex(n)
+        if (i !== -1)
+            root.popups.remove(i)
+    }
+
+    // expired = true when the popup timed out by itself
+    function removePopup(n, expired) {
+        if (root._popupIndex(n) === -1)
+            return
+        root.dropPopup(n)
+        if (!n.tracked)
+            expired ? n.expire() : n.dismiss()
+    }
+
     signal received(var notification)
 
     property NotificationServer server: NotificationServer {
@@ -26,6 +66,7 @@ QtObject {
         onNotification: n => {
             if (!n.transient)
                 n.tracked = true
+            root.addPopup(n)
             root.received(n)
         }
     }

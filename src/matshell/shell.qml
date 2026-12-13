@@ -19,9 +19,12 @@ ShellRoot {
 		pipewire: pipewireManager
 		brightness: brightnessManager
 	}
+	NotificationPopups {
+		service: notificationService
+	}
 	
 	Bar { 
-		id: bar 
+		id: bar
 		bluetoothManager: bluetoothManager
 		wifiManager: wifiManager
 		pipewireManager: pipewireManager
@@ -32,7 +35,6 @@ ShellRoot {
 
 	QuickPanel {
 		id: quickPanel
-		opened: true
 		bluetoothManager: bluetoothManager
 		brightnessManager: brightnessManager
 		wifiManager: wifiManager

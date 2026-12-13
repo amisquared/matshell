@@ -336,6 +336,7 @@ PanelWindow {
 		}
 
 		WifiMenu {
+			id: wifiMenu
 			anchors.fill: parent
 			opened: root.activeMenu === "wifi"
 			manager: root.wifiManager
@@ -343,6 +344,7 @@ PanelWindow {
 		}
 
 		BluetoothMenu {
+			id: bluetoothMenu
 			anchors.fill: parent
 			opened: root.activeMenu === "bluetooth"
 			manager: root.bluetoothManager
@@ -350,6 +352,7 @@ PanelWindow {
 		}
 
 		NotificationMenu {
+			id: notificationMenu
 			anchors.fill: parent
 			opened: root.activeMenu === "notifications"
 			service: root.notificationService

@@ -7,4 +7,5 @@ WifiManager WifiManager.qml
 MprisHandler MprisHandler.qml
 NotificationService NotificationService.qml
 WallpaperService WallpaperService.qml
+singleton NiriService NiriService.qml
 singleton Paths Paths.qml

@@ -29,22 +29,34 @@ Item {
 			id: content
 			anchors.fill: parent
 			anchors.margins: 12
-			spacing: 8
+			spacing: 4
 
 			RowLayout {
 				Layout.fillWidth: true
 				spacing: 8
 
-				Image {
+				Item {
 					Layout.alignment: Qt.AlignTop
 					Layout.preferredWidth: 20
 					Layout.preferredHeight: 20
-					source: root.n ?
-						Quickshell.iconPath(
-							root.n.appIcon,
-							"application-x-generic") : ""
-					asynchronous: true
-					fillMode: Image.PreserveAspectFit
+					Image {
+						anchors.fill: parent
+						source: root.n ?
+							Quickshell.iconPath(
+								root.n.appIcon,
+								"application-x-generic") : ""
+						asynchronous: true
+						fillMode: Image.PreserveAspectFit
+					}
+					Image {
+						visible: root.n ? root.n.image !== "" : false
+						source: root.n ? root.n.image : ""
+						width: 12
+						height: 12
+						anchors { right: parent.right; bottom: parent.bottom }
+						asynchronous: true
+						fillMode: Image.PreserveAspectCrop
+					}
 				}
 
 				ColumnLayout {
@@ -79,16 +91,16 @@ Item {
 				}
 			}
 
-			Image {
-				visible: root.n ? root.n.image !== "" : false
-				source: root.n ? root.n.image : ""
-				Layout.alignment: Qt.AlignHCenter
-				Layout.preferredWidth: 240
-				Layout.preferredHeight: 120
-				asynchronous: true
-				fillMode: Image.PreserveAspectFit
-				clip: true
-			}
+			// Image {
+			// 	visible: root.n ? root.n.image !== "" : false
+			// 	source: root.n ? root.n.image : ""
+			// 	Layout.alignment: Qt.AlignHCenter
+			// 	Layout.preferredWidth: 240
+			// 	Layout.preferredHeight: 120
+			// 	asynchronous: true
+			// 	fillMode: Image.PreserveAspectFit
+			// 	clip: true
+			// }
 
 			M3EText {
 				text: root.n ? root.n.body : ""
@@ -103,6 +115,7 @@ Item {
 			Flow {
 				visible: root.n ? root.n.actions.length > 0 : false
 				Layout.fillWidth: true
+				Layout.topMargin: 4
 				spacing: 8
 
 				Repeater {
@@ -121,6 +134,7 @@ Item {
 			RowLayout {
 				visible: root.n ? root.n.hasInlineReply : false
 				Layout.fillWidth: true
+				Layout.topMargin: 4
 				spacing: 8
 
 				M3ETextField {
