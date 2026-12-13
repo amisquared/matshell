@@ -46,7 +46,9 @@ PanelWindow {
 					if (slot.n.urgency === NotificationUrgency.Critical)
 						return 0
 					const t = slot.n.expireTimeout
-					return t > 0 ? Math.min(t, 10000) : 5000
+					return t > 0
+						? Math.min(t, 10000)
+						: Settings.notificationTimeout
 				}
 
 				function hide() {

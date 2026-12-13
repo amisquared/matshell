@@ -12,16 +12,19 @@ QtObject {
     readonly property int count:
         server.trackedNotifications.values.length
 
-    property bool dnd: false
-
     // Notifications currently shown as popups, newest first. A ListModel
     // inserts/removes rows incrementally, so adding one doesn't reset the
     // whole list (which would rebuild and re-animate every open popup).
     property ListModel popups: ListModel {}
 
-    onDndChanged: {
-        if (root.dnd)
-            root.popups.clear()
+    // Do not disturb clears whatever is on screen and suppresses popups.
+    property Connections dndConnection: Connections {
+        target: Settings
+
+        function onDndChanged() {
+            if (Settings.dnd)
+                root.popups.clear()
+        }
     }
 
     function _popupIndex(n) {
@@ -32,7 +35,7 @@ QtObject {
     }
 
     function addPopup(n) {
-        if (root.dnd || root._popupIndex(n) !== -1)
+        if (Settings.dnd || root._popupIndex(n) !== -1)
             return
         root.popups.insert(0, { n: n })
     }
