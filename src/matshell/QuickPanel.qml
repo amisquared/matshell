@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import matshell.m3e
 import matshell.components
 import matshell.menus
+import matshell.services
 
 PanelWindow {
 	id: root
@@ -287,8 +288,12 @@ PanelWindow {
 
 					QuickTile {
 						Layout.fillWidth: true
-						label: "Modes"
+						label: "Do Not Disturb"
 						icon: "do_not_disturb_on"
+						active: Settings.dnd
+						togglesOnClick: false
+						subtitle: Settings.dnd ? "On" : ""
+						onActivated: Settings.dnd = !Settings.dnd
 					}
 
 					QuickTile {
