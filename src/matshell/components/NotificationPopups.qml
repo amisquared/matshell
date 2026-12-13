@@ -37,16 +37,23 @@ PanelWindow {
 				implicitHeight: card.implicitHeight
 
 				readonly property var n: model.n
-				readonly property bool expired: true
+				property bool expired: true
+				property bool closing: false
 
 				readonly property int timeout: {
 					if (!slot.n)
 						return 0
-					if (slot.n.expireTimeout === 0)
+					if (slot.n.urgency === NotificationUrgency.Critical)
 						return 0
-					if (slot.n.expireTimeout < 0)
-						return 5000
-					return slot.n.expireTimeout
+					const t = slot.n.expireTimeout
+					return t > 0 ? Math.min(t, 10000) : 5000
+				}
+
+				function hide() {
+					if (slot.closing)
+						return
+					slot.closing = true
+					exitAnim.start()
 				}
 
 				NotificationCard {
@@ -94,19 +101,29 @@ PanelWindow {
 
 				Timer {
 					interval: slot.timeout > 0 ? slot.timeout : 1
-					running: slot.timeout > 0 && !hover.hovered &&
-						slot.n.urgency !== NotificationUrgency.Critical
+					running: slot.timeout > 0 && !hover.hovered
 					onTriggered: {
-						slot.expired = true;
-						exitAnim.start();
+						slot.expired = true
+						slot.hide()
+					}
+				}
+
+				// Hard deadline: hovering pauses the timer above, but a
+				// card must never stay around forever.
+				Timer {
+					interval: slot.timeout > 0 ? slot.timeout + 3000 : 1
+					running: slot.timeout > 0
+					onTriggered: {
+						slot.expired = true
+						slot.hide()
 					}
 				}
 
 				Connections {
 					target: slot.n
 					function onClosed() {
-						slot.expired = false;
-						exitAnim.start();
+						slot.expired = false
+						slot.hide()
 					}
 				}
 			}
