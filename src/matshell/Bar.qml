@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import matshell.m3e
 import matshell.components
+import matshell.services
 
 PanelWindow {
 	id: barRoot
@@ -134,6 +135,135 @@ PanelWindow {
 						UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
 				}
 				Item { implicitWidth: 2 }
+			}
+		}
+		Item {
+			id: mediaIndicator
+			
+			readonly property bool micActive: DeviceMonitor.micActive
+			readonly property bool cameraActive: DeviceMonitor.cameraActive
+			readonly property bool active: micActive || cameraActive
+			
+			Layout.alignment: Qt.AlignVCenter
+			implicitWidth: content.implicitWidth
+			implicitHeight: 24
+			clip: true
+			visible: active || implicitWidth > 0.5
+
+			Behavior on opacity {
+				NumberAnimation {
+					duration: M3ETheme.motion.short4
+					easing.type: M3ETheme.motion.standard
+				}
+			}
+
+			M3ESurface {
+				anchors.fill: parent
+				radius: height / 2
+				color: M3ETheme.colors.success
+			}
+
+			Row {
+				id: content
+				anchors.centerIn: parent
+				spacing: 4
+
+				Item {
+					width: mediaIndicator.micActive ? 6 : 0
+					height: 1
+					Behavior on width {
+						NumberAnimation {
+							duration: M3ETheme.motion.medium1
+							easing.type: M3ETheme.motion.emphasized
+						}
+					}
+				}
+
+				Item {
+					width: mediaIndicator.micActive ? 12 : 0
+					height: 12
+					clip: true
+					Behavior on width {
+						NumberAnimation {
+							duration: M3ETheme.motion.medium1
+							easing.type: M3ETheme.motion.emphasized
+						}
+					}
+
+					M3EIcon {
+						anchors.centerIn: parent
+						name: "mic"
+						size: 12
+						color: M3ETheme.colors.onSuccess
+						scale: mediaIndicator.micActive ? 1 : 0.6
+
+						Behavior on opacity {
+							NumberAnimation {
+								duration: M3ETheme.motion.short4
+							}
+						}
+						Behavior on scale {
+							NumberAnimation {
+								duration: M3ETheme.motion.short4
+								easing.type: M3ETheme.motion.expressive
+							}
+						}
+					}
+				}
+
+				Item {
+					width: mediaIndicator.micActive && mediaIndicator.cameraActive ? 4 : 0
+					height: 1
+					Behavior on width {
+						NumberAnimation {
+							duration: M3ETheme.motion.medium1
+							easing.type: M3ETheme.motion.emphasized
+						}
+					}
+				}
+
+				Item {
+					width: mediaIndicator.cameraActive ? 12 : 0
+					height: 12
+					clip: true
+					Behavior on width {
+						NumberAnimation {
+							duration: M3ETheme.motion.medium1
+							easing.type: M3ETheme.motion.emphasized
+						}
+					}
+
+					M3EIcon {
+						anchors.centerIn: parent
+						name: "videocam"
+						size: 12
+						color: M3ETheme.colors.onSuccess
+						scale: mediaIndicator.cameraActive ? 1 : 0.6
+
+						Behavior on opacity {
+							NumberAnimation {
+								duration: M3ETheme.motion.short4
+							}
+						}
+						Behavior on scale {
+							NumberAnimation {
+								duration: M3ETheme.motion.short4
+								easing.type: M3ETheme.motion.expressive
+							}
+						}
+					}
+				}
+				
+				Item {
+					width: mediaIndicator.active ? 6 : 0
+					height: 1
+					Behavior on width {
+						NumberAnimation {
+							duration: M3ETheme.motion.medium1
+							easing.type: M3ETheme.motion.emphasized
+						}
+					}
+				}
 			}
 		}
 	}

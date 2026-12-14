@@ -66,6 +66,19 @@ PanelWindow {
 		root.activeMenu = "";
 	}
 
+	readonly property bool airplaneMode: 
+		root.wifiManager && root.bluetoothManager ? 
+			(!root.wifiManager.enabled 
+				&& !root.bluetoothManager.enabled) 
+		: false
+
+	function setAirplane(v) {
+		if (root.wifiManager)
+			root.wifiManager.setEnabled(!v);
+		if (root.bluetoothManager)
+			root.bluetoothManager.setEnabled(!v);
+	}
+
 	Region { id: emptyInputMask }
 	Region {
 		id: fullInputMask
@@ -300,6 +313,10 @@ PanelWindow {
 						Layout.fillWidth: true
 						label: "Airplane mode"
 						icon: "airplanemode_inactive"
+						subtitle: root.airplaneMode ? "On" : ""
+						active: root.airplaneMode
+						togglesOnClick: false
+						onActivated: root.setAirplane(!root.airplaneMode)
 					}
 				}
 				GridLayout {
@@ -307,30 +324,13 @@ PanelWindow {
 					columns: 4
 					columnSpacing: 8
 					rowSpacing: 8
-
-					QuickButton {
-						Layout.fillWidth: true
-						Layout.preferredHeight: 52
-						icon: "mobile_off"
-						active: false
-					}
-					QuickButton {
-						Layout.fillWidth: true
-						Layout.preferredHeight: 52
-						icon: "sync_disabled"
-						active: false
-					}
-					QuickButton {
-						Layout.fillWidth: true
-						Layout.preferredHeight: 52
-						icon: "videocam_off"
-						active: false
-					}
 					QuickButton {
 						Layout.fillWidth: true
 						Layout.preferredHeight: 52
 						icon: "mic_off"
-						active: false
+						active: root.pipewireManager ? root.pipewireManager.micMuted : false
+						onClicked: 
+							root.pipewireManager.setMicMuted(!root.pipewireManager.micMuted);
 					}
 				}
 				MusicCarousel {

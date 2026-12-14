@@ -8,6 +8,7 @@ QtObject {
 
     property int volume: 0
     property bool muted: false
+    property bool micMuted: false
 
     property Process readProcess: Process {
         command: ["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]
@@ -54,10 +55,25 @@ QtObject {
         root.debounce.restart();
     }
 
+    function setMicVolume(value) {
+        root.setProcess.exec([
+            "wpctl", "set-volume", "@DEFAULT_AUDIO_SOURCE@",
+            (Math.max(0, Math.min(100, Math.round(value))) / 100).toFixed(2)
+        ]);
+    }
+
     function setMuted(value) {
         root.muted = value;
         root.muteProcess.exec([
             "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@",
+            value ? "1" : "0"
+        ]);
+    }
+
+    function setMicMuted(value) {
+        root.micMuted = value;
+        root.muteProcess.exec([
+            "wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@",
             value ? "1" : "0"
         ]);
     }
