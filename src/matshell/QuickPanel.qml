@@ -38,6 +38,8 @@ PanelWindow {
 			return bluetoothMenu.contentHeight;
 		if (root.activeMenu === "notifications")
 			return notificationMenu.contentHeight;
+		if (root.activeMenu === "power")
+    		return powerMenu.contentHeight;
 		return contentColumn.implicitHeight + 32;
 	}
 
@@ -225,6 +227,7 @@ PanelWindow {
 						size: "small"
 						tooltip: "Power"
 						Layout.alignment: Qt.AlignVCenter
+						onClicked: root.openMenu("power")
 					}
 				}
 
@@ -362,6 +365,14 @@ PanelWindow {
 			opened: root.activeMenu === "notifications"
 			service: root.notificationService
 			onBackRequested: root.closeMenu()
+		}
+
+		PowerMenu {
+			id: powerMenu
+			anchors.fill: parent
+			opened: root.activeMenu === "power"
+			onBackRequested: root.closeMenu()
+			onCloseRequested: root.close()
 		}
 	}
 }
