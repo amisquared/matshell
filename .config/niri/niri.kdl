@@ -1,0 +1,4 @@
+// config file
+
+include "binds.kdl"
+include "colors.kdl"
