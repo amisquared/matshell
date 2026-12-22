@@ -5,3 +5,4 @@ WifiMenu WifiMenu.qml
 NotificationMenu NotificationMenu.qml
 PowerMenu PowerMenu.qml
 ApplicationMenu ApplicationMenu.qml
+WallpaperMenu WallpaperMenu.qml

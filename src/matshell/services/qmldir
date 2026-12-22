@@ -13,3 +13,4 @@ singleton Paths Paths.qml
 singleton Settings Settings.qml
 singleton DeviceMonitor DeviceMonitor.qml
 singleton AppScanner AppScanner.qml
+singleton WallpaperScanner WallpaperScanner.qml

@@ -26,6 +26,10 @@ ShellRoot {
 	ApplicationMenu {
 		id: applicationMenu
 	}
+	WallpaperMenu {
+		id: wallpaperMenu
+		service: wallpaperService
+	}
 	
 	Bar { 
 		id: bar
@@ -83,6 +87,10 @@ ShellRoot {
 
 		function toggleApplicationMenu(): void {
 			applicationMenu.toggle();
+		}
+
+		function toggleWallpaperMenu(): void {
+			wallpaperMenu.toggle();
 		}
     }
 
