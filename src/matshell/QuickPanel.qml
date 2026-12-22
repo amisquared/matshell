@@ -335,6 +335,16 @@ PanelWindow {
 						onClicked: 
 							root.pipewireManager.setMicMuted(!root.pipewireManager.micMuted);
 					}
+					QuickButton {
+						id: themeButton
+						Layout.fillWidth: true
+						Layout.preferredHeight: 52
+						icon: active ? "dark_mode" : "light_mode"
+						active: Settings.themeMode === "dark"
+						onToggled: (checked) => {
+							Settings.themeMode = checked ? "dark" : "light";
+						}
+					}
 				}
 				MusicCarousel {
 					width: parent.width
@@ -373,6 +383,13 @@ PanelWindow {
 			opened: root.activeMenu === "power"
 			onBackRequested: root.closeMenu()
 			onCloseRequested: root.close()
+		}
+
+		Connections {
+			target: Settings
+			function onThemeModeChanged() {
+				themeModeButton.active = Settings.themeMode === "dark";
+			}
 		}
 	}
 }
