@@ -3,6 +3,7 @@ binds {
 
     Mod+Enter { spawn "alacritty"; }
     Mod+D { spawn-sh "matshell ipc call matshell toggleApplicationMenu" }
+    Mod+Shift+D { spawn "matshell ipc call matshell toggleWallpaperMenu" }
     Mod+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
 
