@@ -22,6 +22,8 @@ PanelWindow {
 	property real cornerRadius: Math.min(12, barRoot.barSize / 2)
 	property color bezelColor: M3ETheme.colors.surfaceContainerLow
 
+	signal applicationMenuRequested()
+
 	SortFilterProxyModel {
 		id: workspaceWindows
 
@@ -51,6 +53,8 @@ PanelWindow {
 
 			M3EIconButton {
 				icon: "apps"
+				tooltip: "Applications"
+				onClicked: barRoot.applicationMenuRequested()
 			}
 
 			Repeater {

@@ -39,7 +39,12 @@ ShellRoot {
 		unreadCount: notificationService.count
 	}
 	
-	Taskbar {}
+	Taskbar {
+		onApplicationMenuRequested: {
+			quickPanel.close();
+			applicationMenu.toggle();
+		}
+	}
 
 	QuickPanel {
 		id: quickPanel
