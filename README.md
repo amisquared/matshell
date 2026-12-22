@@ -45,7 +45,7 @@ $ ./install.sh
 ## Licensing
 
 This project is licensed under the MIT License. See [LICENSES/MIT.txt](LICENSES/MIT.txt) for additional info.
-Licensing for other projects included in this project are in [NOTICES.md](NOTICES.md).
+Licensing for other projects included in this project are in [NOTICES.md](NOTICE.md).
 
 ## Hack Club
 <p align="center">
