@@ -12,3 +12,4 @@ singleton NiriService NiriService.qml
 singleton Paths Paths.qml
 singleton Settings Settings.qml
 singleton DeviceMonitor DeviceMonitor.qml
+singleton AppScanner AppScanner.qml
