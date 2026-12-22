@@ -215,7 +215,7 @@ PanelWindow {
     Rectangle {
         id: scrim
         anchors.fill: parent
-        color: M3ETheme.withOpacity(M3ETheme.colors.scrim, 0.36)
+        color: M3ETheme.withOpacity(M3ETheme.colors.scrim, 0.0)
         opacity: root.opened ? 1 : 0
 
         Behavior on opacity {
