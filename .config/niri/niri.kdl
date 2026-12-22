@@ -1,4 +1,6 @@
 // config file
 
+spawn-sh-at-startup "matshell"
+
 include "binds.kdl"
 include "colors.kdl"

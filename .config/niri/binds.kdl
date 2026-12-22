@@ -2,7 +2,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Enter { spawn "alacritty"; }
-    Mod+D {} // to-do: application launcher
+    Mod+D { spawn-sh "matshell ipc call matshell toggleApplicationMenu" }
     Mod+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
 

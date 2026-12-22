@@ -4,6 +4,7 @@ import QtQuick
 import matshell.m3e
 import matshell.services
 import matshell.components
+import matshell.menus
 
 ShellRoot {
 	WifiManager { id: wifiManager }
@@ -21,6 +22,9 @@ ShellRoot {
 	}
 	NotificationPopups {
 		service: notificationService
+	}
+	ApplicationMenu {
+		id: applicationMenu
 	}
 	
 	Bar { 
@@ -75,6 +79,10 @@ ShellRoot {
 
 		function setWallpaper(path: string): void {
 			wallpaperService.setWallpaper(path);
+		}
+
+		function toggleApplicationMenu(): void {
+			applicationMenu.toggle();
 		}
     }
 

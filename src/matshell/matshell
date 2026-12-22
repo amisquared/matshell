@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+set -eu
+
+MATSHELL_DIR=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)
+export QML_IMPORT_PATH=$(dirname -- "$MATSHELL_DIR")
+
+exec qs -p "$MATSHELL_DIR" "$@"
