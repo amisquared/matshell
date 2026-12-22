@@ -143,10 +143,13 @@ PanelWindow {
 			readonly property bool micActive: DeviceMonitor.micActive
 			readonly property bool cameraActive: DeviceMonitor.cameraActive
 			readonly property bool active: micActive || cameraActive
+			readonly property int iconCount:
+				(micActive ? 1 : 0) + (cameraActive ? 1 : 0)
 			
 			Layout.alignment: Qt.AlignVCenter
-			implicitWidth: content.implicitWidth
-			implicitHeight: 24
+			implicitWidth: iconCount === 0 ?
+				0 : implicitHeight + (iconCount - 1) * 16
+			implicitHeight: 12
 			clip: true
 			visible: active || implicitWidth > 0.5
 
@@ -166,10 +169,9 @@ PanelWindow {
 			Row {
 				id: content
 				anchors.centerIn: parent
-				spacing: 4
 
 				Item {
-					width: mediaIndicator.micActive ? 6 : 0
+					width: mediaIndicator.active ? 6 : 0
 					height: 1
 					Behavior on width {
 						NumberAnimation {
@@ -193,7 +195,7 @@ PanelWindow {
 					M3EIcon {
 						anchors.centerIn: parent
 						name: "mic"
-						size: 12
+						size: 10
 						color: M3ETheme.colors.onSuccess
 						scale: mediaIndicator.micActive ? 1 : 0.6
 
@@ -236,7 +238,7 @@ PanelWindow {
 					M3EIcon {
 						anchors.centerIn: parent
 						name: "videocam"
-						size: 12
+						size: 8
 						color: M3ETheme.colors.onSuccess
 						scale: mediaIndicator.cameraActive ? 1 : 0.6
 
