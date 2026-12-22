@@ -9,7 +9,7 @@ M3EButtonBase {
 	checkable: true
 	readonly property real trackWidth: 52
 	readonly property real trackHeight: 32
-	property real thumbPadding: 8
+	property real thumbPadding: (root.trackHeight - root.currentThumbSize) / 2
 	readonly property real currentThumbSize: {
 		if (root.pressed)
 			return 28;
