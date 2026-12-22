@@ -4,3 +4,4 @@ spawn-sh-at-startup "matshell"
 
 include "binds.kdl"
 include optional=true "~/.cache/matshell/niri.kdl"
+include "rules.kdl"
