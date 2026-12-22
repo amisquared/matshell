@@ -4,3 +4,4 @@ BluetoothMenu BluetoothMenu.qml
 WifiMenu WifiMenu.qml
 NotificationMenu NotificationMenu.qml
 PowerMenu PowerMenu.qml
+ApplicationMenu ApplicationMenu.qml
